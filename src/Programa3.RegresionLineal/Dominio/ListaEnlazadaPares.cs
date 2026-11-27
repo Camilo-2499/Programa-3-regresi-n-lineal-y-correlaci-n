@@ -17,6 +17,11 @@ public sealed class ListaEnlazadaPares : IEnumerable<(double X, double Y)>
     public int Cantidad { get; private set; }
 
     /// <summary>
+    /// Indica si la lista se encuentra vacía.
+    /// </summary>
+    public bool EstaVacia => Cantidad == 0;
+
+    /// <summary>
     /// Agrega un nuevo par de datos (X, Y) al final de la lista en O(1).
     /// </summary>
     /// <param name="x">Valor real X.</param>
@@ -36,6 +41,26 @@ public sealed class ListaEnlazadaPares : IEnumerable<(double X, double Y)>
 
         _ultimo = nuevo;
         Cantidad++;
+    }
+
+    /// <summary>
+    /// Soporte para inicializadores de colecciones de C# agregando un par (X, Y).
+    /// </summary>
+    public void Add(double x, double y) => Agregar(x, y);
+
+    /// <summary>
+    /// Soporte para inicializadores de colecciones de C# agregando una tupla (X, Y).
+    /// </summary>
+    public void Add((double X, double Y) par) => Agregar(par.X, par.Y);
+
+    /// <summary>
+    /// Limpia todos los nodos de la lista enlazada.
+    /// </summary>
+    public void Vaciar()
+    {
+        _primero = null;
+        _ultimo = null;
+        Cantidad = 0;
     }
 
     /// <summary>

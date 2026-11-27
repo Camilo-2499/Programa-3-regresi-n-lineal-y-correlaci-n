@@ -24,13 +24,37 @@ public static class Aplicacion
         var ui = new ConsolaUI(entrada, salida);
         ui.MostrarEncabezado();
 
-        string ruta = args.Length > 0 ? args[0] : ui.PedirRuta();
-        double xk = ObtenerXk(args, ui);
+        string? ruta = null;
+        double? xk = null;
+
+        for (int i = 0; i < args.Length; i++)
+        {
+            string arg = args[i];
+            if (arg.Equals("--xk", StringComparison.OrdinalIgnoreCase) || arg.Equals("-x", StringComparison.OrdinalIgnoreCase))
+            {
+                if (i + 1 < args.Length && double.TryParse(args[i + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out double valorXk))
+                {
+                    xk = valorXk;
+                    i++;
+                }
+            }
+            else if (ruta is null)
+            {
+                ruta = arg;
+            }
+            else if (!xk.HasValue && double.TryParse(arg, NumberStyles.Float, CultureInfo.InvariantCulture, out double valorPosicional))
+            {
+                xk = valorPosicional;
+            }
+        }
+
+        ruta ??= ui.PedirRuta();
+        double xkFinal = xk ?? (args.Length > 0 ? XkPredeterminado : ui.PedirXk(XkPredeterminado));
 
         try
         {
             var datos = LectorArchivoPares.Leer(ruta);
-            var resultado = CalculadoraRegresion.Calcular(datos, xk);
+            var resultado = CalculadoraRegresion.Calcular(datos, xkFinal);
 
             ui.MostrarResultados(ruta, resultado);
             return 0;
