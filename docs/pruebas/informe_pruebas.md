@@ -2,8 +2,8 @@
 
 **Fecha:** 27 de Noviembre de 2026  
 **Fase PSP:** Pruebas (Test)  
-**Total de Casos Ejecutados:** 23  
-**Pruebas Superadas:** 23 (100%)  
+**Total de Casos Ejecutados:** 29  
+**Pruebas Superadas:** 29 (100%)  
 **Pruebas Fallidas:** 0 (0%)  
 **Defectos Registrados en Pruebas:** 0  
 
@@ -40,7 +40,7 @@ A continuación se contrastan los valores esperados por la especificación ofici
 
 ## 2. Resumen de la Suite Automatizada xUnit
 
-Se ejecutaron 23 pruebas unitarias e integrales organizadas en 4 clases de prueba:
+Se ejecutaron 29 pruebas unitarias e integrales organizadas en 5 clases de prueba:
 
 1. **`RegresionLinealOficialTests` (8 pruebas):**
    - 4 pruebas unitarias en memoria para los Tests 1 al 4.
@@ -51,11 +51,13 @@ Se ejecutaron 23 pruebas unitarias e integrales organizadas en 4 clases de prueb
    - Formato estándar con comas y espacios, comentarios multilínea e inline (`//`, `#`), archivo inexistente, ruta vacía, línea con 1 solo dato, valores no numéricos.
 4. **`CalculadoraRegresionEdgeCasesTests` (4 pruebas):**
    - Mínimo de datos $N < 3$, varianza nula en $X$, varianza nula en $Y$, colinealidad perfecta ($r = 1.0$).
+5. **`AplicacionTests` (6 pruebas):**
+   - Ejecución completa CLI con argumentos posicionales y banderas `--xk`, captura de excepciones y control de códigos de salida (0 y 1), interacción con consola.
 
 ### Resultado de la Ejecución
 ```text
 Serie de pruebas para Programa3.RegresionLineal.Tests.dll (.NETCoreApp,Version=v9.0)
-Correctas! - Con error: 0, Superado: 23, Omitido: 0, Total: 23, Duración: 45 ms
+Correctas! - Con error: 0, Superado: 29, Omitido: 0, Total: 29, Duración: 77 ms
 ```
 
 ---
