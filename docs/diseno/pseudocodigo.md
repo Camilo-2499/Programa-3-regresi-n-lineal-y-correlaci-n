@@ -131,10 +131,10 @@ FUNCIÓN Leer(rutaArchivo : Cadena) : ListaEnlazadaPares
             CONTINUAR
         FIN SI
 
-        // Separar por coma, punto y coma, tabulador o espacios
-        partes ← DividirPorDelimitadores(lineaLimpia, [',', ';', '\t', ' '])
+        // Separar admitiendo comas, punto y coma, tabs o múltiples espacios consecutivos
+        partes ← DividirPorDelimitadores(lineaLimpia, [',', ';', '\t', ' '], ignorarVacíos: VERDADERO)
         SI longitud(partes) < 2 ENTONCES
-            LANZAR DatosInvalidosException("Línea " + numeroLinea + ": se esperaban 2 valores (x, y).")
+            LANZAR DatosInvalidosException("Línea " + numeroLinea + ": se esperaban 2 valores numéricos (x, y).")
         FIN SI
 
         x ← ParsearDoubleCulturaInvariante(partes[0])
@@ -142,6 +142,10 @@ FUNCIÓN Leer(rutaArchivo : Cadena) : ListaEnlazadaPares
 
         lista.Agregar(x, y)
     FIN PARA
+
+    SI lista.Cantidad < 3 ENTONCES
+        LANZAR DatosInvalidosException("El archivo debe contener al menos 3 filas de datos numéricos.")
+    FIN SI
 
     RETORNAR lista
 FIN FUNCIÓN
