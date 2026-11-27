@@ -60,12 +60,24 @@ El tamaño del código fue medido directamente por el ejecutable de nuestro **Pr
 
 | Métrica | Estimación Plan (PROBE) | Valor Real Medido | Error de Estimación |
 |---|---:|---:|---:|
-| **LOC de Producción** | 210 LOC | 214 LOC | **+1.9 %** (Excelente precisión) |
+| **LOC de Producción ($A + M$)** | 210 LOC | 214 LOC | **+1.9 %** (Excelente precisión) |
 | **LOC de Pruebas** | — | 318 LOC | — |
 | **Total LOC Desarrolladas** | 210 LOC | 532 LOC | — |
 
 * **Productividad neta (código de producción):** 214 LOC / 1.70 h = **125.9 LOC / hora**.
 * **Productividad total del proyecto:** 532 LOC / 1.70 h = **312.9 LOC / hora**.
+
+### 2.4 Contabilidad Formal de Tamaño SEI (Size Accounting Form)
+
+| Categoría de Tamaño SEI | Símbolo | Estimado (Plan) | Real (Post-Mortem) | Variación |
+|---|:---:|---:|---:|---:|
+| **Base** (ListaEnlazada del Programa 1) | $B$ | 25 | 25 | 0 |
+| **Borradas** | $D$ | 0 | 0 | 0 |
+| **Modificadas** | $M$ | 15 | 15 | 0 |
+| **Agregadas** | $A$ | 195 | 199 | +4 |
+| **Reutilizadas** | $R$ | 0 | 0 | 0 |
+| **Total Agregadas y Modificadas** | $A + M$ | **210** | **214** | **+1.9 %** |
+| **Total del Programa** | $T = B - D + A$ | **220** | **224** | **+1.8 %** |
 
 ---
 
