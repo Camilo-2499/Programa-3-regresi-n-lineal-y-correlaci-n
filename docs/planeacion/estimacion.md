@@ -18,18 +18,27 @@ Tal como se propuso en el **PIP #2** del Programa 2, para el Programa 3 utilizam
 
 ---
 
-## 2. Diseño conceptual y estimación de partes (PROBE)
+## 2. Contabilidad de tamaño y código reutilizado (PROBE Size Accounting)
 
-| Componente / Parte | Tipo de Parte | Ítems estimados | LOC Estimada (Proxy) |
-|---|---|---|---|
-| `ListaEnlazadaPares` + `NodoPar` (reutilización y mejora del Prog 1) | Dominio / Estructura | 4 | 35 LOC |
-| `CalculadoraRegresion` ($\beta_0, \beta_1, r, r^2, y_k$) | Dominio / Cálculo | 5 | 70 LOC |
-| `ResultadoRegresion` (Record inmutable de resultados) | Dominio / Modelo | 1 | 15 LOC |
-| `LectorArchivoPares` (Lectura y validación de columnas $x, y$) | Infraestructura | 3 | 45 LOC |
-| `ConsolaUI` y `Aplicacion` (CLI, visualización de métricas y flujo) | Presentación / App | 4 | 45 LOC |
-| **Total Estimado de Tamaño** | — | **17 ítems** | **210 LOC** |
+En PSP1, cuando se reutilizan componentes desarrollados previamente, se clasifican los tipos de tamaño:
+* **Base Code ($B$):** Código base traído del Programa 1 (la estructura básica de `ListaEnlazada` y `Nodo`: ~25 LOC).
+* **Deleted Code ($D$):** 0 LOC (no se borra código base).
+* **Modified Code ($M$):** Modificación del nodo para guardar dos variables `(double X, double Y)` en lugar de un solo número: ~15 LOC.
+* **Added Code ($A$):** Nuevo código desarrollado para cálculos de regresión, correlación, lector de pares y UI: ~195 LOC.
+* **Total Added and Modified ($A + M$):** $195 + 15 = \mathbf{210 \text{ LOC}}$.
 
-*Tamaño planificado total:* **210 LOC** (rango esperado: 190 a 240 LOC).
+### Desglose conceptual por componentes:
+
+| Componente / Parte | Tipo de Parte | Tipo Tamaño | Ítems est. | LOC Estimada |
+|---|---|---|---|---|
+| `ListaEnlazadaPares` + `NodoPar` | Dominio / Estructura | Base + Modificado | 4 | 35 LOC |
+| `CalculadoraRegresion` ($\beta_0, \beta_1, r, r^2, y_k$) | Dominio / Cálculo | Añadido | 5 | 70 LOC |
+| `ResultadoRegresion` (Record inmutable de resultados) | Dominio / Modelo | Añadido | 1 | 15 LOC |
+| `LectorArchivoPares` (Lectura y validación de columnas $x, y$) | Infraestructura | Añadido | 3 | 45 LOC |
+| `ConsolaUI` y `Aplicacion` (CLI, visualización de métricas y flujo) | Presentación / App | Añadido | 4 | 45 LOC |
+| **Total Estimado de Tamaño** | — | — | **17 ítems** | **210 LOC** |
+
+*Tamaño planificado total ($A + M$):* **210 LOC** (rango esperado: 190 a 240 LOC).
 
 ---
 
@@ -58,6 +67,7 @@ Agregando el tiempo de diseño matemático, preparación de los 4 casos de prueb
 ## 4. Criterio de salida de la fase de Planificación
 
 Para cerrar la fase de Planificación:
-1. Requisitos documentados (`requisitos.md`) con las fórmulas y casos de prueba del kit.
-2. Estimación PROBE documentada (`estimacion.md`).
-3. Repositorio Git inicializado con commit: `planeacion: requisitos RF/RNF y estimacion PROBE`.
+1. Requisitos documentados (`requisitos.md`) con las fórmulas y los 4 casos de prueba del kit.
+2. Archivos de datos históricos preparados en `datos/` (`test1` a `test4`).
+3. Estimación PROBE documentada (`estimacion.md`) con contabilidad de reuso ($B, M, A$).
+4. Repositorio Git inicializado con commit: `planeacion: requisitos RF/RNF, datos SEI y estimacion PROBE`.
