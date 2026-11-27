@@ -84,14 +84,13 @@ public static class CalculadoraRegresion
         double factorX = (n * sumaX2) - (sumaX * sumaX);
         double factorY = (n * sumaY2) - (sumaY * sumaY);
 
-        double productoFactores = factorX * factorY;
-
-        if (productoFactores <= ToleranciaCero)
+        if (factorX <= ToleranciaCero || factorY <= ToleranciaCero)
         {
             throw new DatosInvalidosException(
                 "No es posible calcular la correlación (varianza nula en X o Y).");
         }
 
+        double productoFactores = factorX * factorY;
         double r = numerador / Math.Sqrt(productoFactores);
         double rCuadrado = r * r;
 

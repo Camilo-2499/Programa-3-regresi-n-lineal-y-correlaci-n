@@ -73,11 +73,11 @@ public sealed class ConsolaUI
         _salida.WriteLine();
         _salida.WriteLine("MÉTRICAS CALCULADAS:");
         _salida.WriteLine(new string('-', 80));
-        _salida.WriteLine("{0,-28} : {1,14:F4} (completo: {1})", "Parámetro Beta 0 (b0)", resultado.BetaCero);
-        _salida.WriteLine("{0,-28} : {1,14:F6} (completo: {1})", "Parámetro Beta 1 (b1)", resultado.BetaUno);
-        _salida.WriteLine("{0,-28} : {1,14:F6} (completo: {1})", "Coeficiente r (r_xy)", resultado.CoeficienteR);
-        _salida.WriteLine("{0,-28} : {1,14:F6} (completo: {1})", "Coeficiente r^2 (r^2)", resultado.RCuadrado);
-        _salida.WriteLine("{0,-28} : {1,14:F4} (completo: {1})", $"Predicción yk (xk={resultado.Xk})", resultado.Yk);
+        _salida.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0,-28} : {1,14:F4} (completo: {1})", "Parámetro Beta 0 (b0)", resultado.BetaCero));
+        _salida.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0,-28} : {1,14:F6} (completo: {1})", "Parámetro Beta 1 (b1)", resultado.BetaUno));
+        _salida.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0,-28} : {1,14:F6} (completo: {1})", "Coeficiente r (r_xy)", resultado.CoeficienteR));
+        _salida.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0,-28} : {1,14:F6} (completo: {1})", "Coeficiente r^2 (r^2)", resultado.RCuadrado));
+        _salida.WriteLine(string.Format(CultureInfo.InvariantCulture, "{0,-28} : {1,14:F4} (completo: {1})", $"Predicción yk (xk={resultado.Xk})", resultado.Yk));
         _salida.WriteLine("================================================================================");
     }
 

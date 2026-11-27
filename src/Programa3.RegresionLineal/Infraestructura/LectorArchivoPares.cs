@@ -57,7 +57,13 @@ public static class LectorArchivoPares
             numeroLinea++;
             string lineaLimpia = linea.Trim();
 
-            if (string.IsNullOrWhiteSpace(lineaLimpia) || lineaLimpia.StartsWith("//", StringComparison.Ordinal))
+            int idxComentario = lineaLimpia.IndexOf("//", StringComparison.Ordinal);
+            if (idxComentario >= 0)
+            {
+                lineaLimpia = lineaLimpia[..idxComentario].Trim();
+            }
+
+            if (string.IsNullOrWhiteSpace(lineaLimpia))
             {
                 continue;
             }
